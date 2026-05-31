@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="intro-loader" id="intro-loader">
+      <div class="loader-ring"></div>
+      <p class="loader-text">Loading</p>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <canvas id="canvas-3d"></canvas>
+    <div class="aurora aurora-1" aria-hidden="true"></div>
+    <div class="aurora aurora-2" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="section hero">
+        <div class="container">
+          <span class="hero-badge reveal" data-reveal="down">Portfolio</span>
+          <div class="name-3d-wrap reveal" data-reveal="scale">
+            <h1 class="name-3d shimmer" id="name-3d">Govikadharshini P</h1>
+          </div>
+          <p class="hero-role reveal" data-reveal="up" data-delay="1" id="hero-role">Role</p>
+          <p class="hero-tagline reveal" data-reveal="up" data-delay="2">
+            <span id="hero-tagline"></span><span class="type-cursor">|</span>
+          </p>
+
+          <div class="resume-card reveal" data-reveal="up" data-delay="3" data-tilt data-magnetic>
+            <div class="resume-icon">📄</div>
+            <h3>Resume</h3>
+            <p>View or download my CV</p>
+            <div class="resume-actions">
+              <button type="button" class="btn btn-gold" data-magnetic id="btn-view-resume">View Resume</button>
+              <a class="btn btn-outline" data-magnetic id="resume-download" href="assets/resume.pdf" download>Download</a>
+            </div>
+          </div>
+
+          <p class="scroll-hint reveal" data-reveal="up" data-delay="4">
+            <span class="scroll-arrow">↓</span> Scroll to explore
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <p class="section-label reveal" data-reveal="left">About Me</p>
+          <h2 class="section-title reveal" data-reveal="left" data-delay="1">Who I Am</h2>
+          <div class="about-grid">
+            <div class="photo-frame reveal" data-reveal="right" data-parallax="0.08">
+              <div class="photo-glow"></div>
+              <img id="about-photo" src="assets/profile.jpg" alt="Profile" />
+            </div>
+            <div class="about-text">
+              <p class="reveal" data-reveal="left" data-delay="1" id="about-bio">Bio goes here.</p>
+              <div class="skills reveal" data-reveal="up" data-delay="2" id="skills"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="container">
+          <p class="section-label reveal" data-reveal="left">Career</p>
+          <h2 class="section-title reveal" data-reveal="left" data-delay="1">Experience</h2>
+          <div id="experience-list"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <p class="section-label reveal" data-reveal="left">Get in Touch</p>
+          <h2 class="section-title reveal" data-reveal="left" data-delay="1">Contact</h2>
+          <div class="contact-grid">
+            <div class="contact-links">
+              <a class="contact-item reveal" data-reveal="right" id="link-phone" href="tel:">
+                <span class="icon">📞</span>
+                <div><small>Phone</small><span id="text-phone">—</span></div>
+              </a>
+              <a class="contact-item reveal" data-reveal="right" data-delay="1" id="link-email" href="mailto:">
+                <span class="icon">✉️</span>
+                <div><small>Email</small><span id="text-email">—</span></div>
+              </a>
+              <a class="contact-item reveal" data-reveal="right" data-delay="2" id="link-linkedin" href="#" target="_blank" rel="noopener">
+                <span class="icon">in</span>
+                <div><small>LinkedIn</small><span>Profile</span></div>
+              </a>
+              <a class="contact-item reveal" data-reveal="right" data-delay="3" id="link-github" href="#" target="_blank" rel="noopener">
+                <span class="icon">⌘</span>
+                <div><small>GitHub</small><span>Profile</span></div>
+              </a>
+            </div>
+
+            <form
+              class="contact-form reveal"
+              data-reveal="left"
+              data-delay="1"
+              id="contact-form"
+            >
+              <h3>Send a Message</h3>
+              <div class="form-group">
+                <label for="fname">Name</label>
+                <input type="text" id="fname" name="name" required placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="femail">Email</label>
+                <input type="email" id="femail" name="email" required placeholder="your@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="fmessage">Message</label>
+                <textarea id="fmessage" name="message" required placeholder="Your message..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" data-magnetic>Send Message</button>
+              <p class="form-status"></p>
+              <p class="form-fallback">Direct mail: <a id="mailto-fallback" href="mailto:govikavelu@gmail.com">govikavelu@gmail.com</a></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> — Crafted with precision</footer>
+
+    <div class="modal" id="resume-modal" role="dialog" aria-label="Resume preview">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Resume Preview</h3>
+          <button type="button" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <iframe id="resume-iframe" title="Resume PDF"></iframe>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* ================================================================
+         👇 INGA MATUM EDIT PANNUNGA — vera file touch panna venam 👇
+         ================================================================ */
+      const CONFIG = {
+  name: "Govikadharshini P",
+  role: "Full Stack Developer | Data Analyst | UI/UX Designer | Software Developer | Bsc Computer Science",
+  tagline: "Passionate about building smart web apps",
+
+  about: {
+    bio: "I am a computer science student with strong interest in web development. I love learning new technologies and building real-world projects. Looking for opportunities to grow as a developer. And I'm Data analyst and designer.",
+    photo: "assets/pic5.jpeg",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Python", "Git", "GitHub", "Java", "SQL", "MongoDB", "Figma", "Excel", "ChatGPT", "Claude", "latest AI tool"],
+  },
+
+  resume: {
+    file: "assets/Govi_resume (1).pdf",
+    fileName: "Govi_resume (1).pdf",
+  },
+
+  experience: [
+    {
+      company: "NoviTech R&D private limited",
+      role: "Data analyst Intern",
+      period: "April 2025 – May 2025",
+      description: "Analyzed datasets to generate actionable insights for business improvment.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1DA.jfif", "assets/intern2DA.jfif"],
+    },
+
+    {
+      company: "NoviTech R&D private limited",
+      role: "Artificial intelligence Intern",
+      period: "April 2025 – May 2025",
+      description: "Developed a project to detect and track moving object using AI techniques.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1AI.webp", "assets/intern2AI.jfif"],
+    },
+
+    {
+      company: "NoviTech R&D private limited",
+      role: "UI/UX designer  Intern",
+      period: "June 2025 – July 2025",
+      description: "Designed user-friendly and visually structured websites interfaces using Figma and latest AI tools.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1UI.jpg", "assets/intern2UI.webp"],
+    },
+
+    {
+      company: "NoviTech R&D private limited",
+      role: "Full stack developer Intern",
+      period: "June 2025 – July 2025",
+      description: "AWorked on both front-end and back-end components of developing.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1FSD.webp", "assets/intern2FSD.gif"],
+    },
+
+    {
+      company: "NoviTech R&D private limited",
+      role: "MERN stack developer  Intern",
+      period: "June 2025 – Sep 2025",
+      description: "Built responsive web applications.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1MERN.jpg", "assets/intern2MERN.jfif"],
+    },
+
+    {
+      company: "NoviTech R&D private limited",
+      role: "Power BI Intern",
+      period: "July 2025 – Aug 2025",
+      description: "Created dashboards and visual reports to represent business data effectively.",
+      logo: "assets/company_logo(1).jfif",
+      images: ["assets/intern1DA.jfif", "assets/intern2DA.jfif"],
+    },
+
+    {
+      company: "Intellipaat",
+      role: "Python developer  Intern",
+      period: "May 2025 – Sep 2025",
+      description: "Developed Python programs to solve practical problems.",
+      logo: "assets/company_logo(2).jfif",
+      images: ["assets/intern1PD.jfif", "assets/intern2PD.jfif"],
+    },
+  ],
+
+  contact: {
+    phone: "+91 9344822381",
+    email: "govikavelu@gmail.com",
+    linkedin: "https://www.linkedin.com/in/govikadharshini-p-9a310836a",
+    github: "https://github.com/govika-ef",
+    // Step 1: https://web3forms.com open pannunga
+    // Step 2: govikavelu@gmail.com enter pannunga → Access Key varum
+    // Step 3: Adha inga paste pannunga ↓
+    web3formsKey: "d10f16da-fc5d-4dbc-a078-574e780e96f4",
+  },
+};
+      /* ================================================================ */
+    </script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
