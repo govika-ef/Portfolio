@@ -57,7 +57,48 @@ function initContent() {
   }
 
   initContactForm(c.contact, c.name);
+  initProjects(c.projects);
+  localStorage.setItem("portfolio_projects", JSON.stringify(getVisibleProjects(c.projects)));
   initTypewriter(c.tagline);
+}
+
+function getVisibleProjects(projects) {
+  if (!projects) return [];
+  return projects.filter((p) => p.title && p.title.trim() !== "");
+}
+
+function initProjects(projects) {
+  const el = document.getElementById("projects-list");
+  const section = document.getElementById("projects");
+  const navLink = document.querySelector('a[href="#projects"]');
+  if (!el) return;
+
+  const visible = getVisibleProjects(projects);
+
+  if (visible.length === 0) {
+    if (section) section.style.display = "none";
+    if (navLink) navLink.style.display = "none";
+    return;
+  }
+
+  el.innerHTML = visible
+    .map(
+      (p, i) => `
+    <article class="project-card reveal" data-reveal="up" data-delay="${i % 3}" data-tilt>
+      <div class="project-icon">${p.title.charAt(0)}</div>
+      <h3 class="project-title">${p.title}</h3>
+      <p class="project-desc">${p.description}</p>
+      <div class="project-tools">
+        ${(p.tools || []).map((t) => `<span class="skill-tag">${t}</span>`).join("")}
+      </div>
+      <div class="project-actions">
+        <a class="btn btn-gold" href="project.html?id=${p.id}">View Project</a>
+        ${p.liveLink ? `<a class="btn btn-outline" href="${p.liveLink}" target="_blank" rel="noopener">Live Demo</a>` : `<span class="btn btn-outline btn-disabled">Live Demo — Soon</span>`}
+        ${p.githubLink ? `<a class="btn btn-outline" href="${p.githubLink}" target="_blank" rel="noopener">GitHub</a>` : ""}
+      </div>
+    </article>`
+    )
+    .join("");
 }
 
 function initContactForm(contact, siteName) {

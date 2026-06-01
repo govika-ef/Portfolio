@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/project-page.css" />
+  </head>
+  <body class="project-page">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="project-header">
+      <a class="back-link" href="index.html#projects">← Back to Portfolio</a>
+    </header>
+
+    <main class="project-main" id="project-content">
+      <p class="loading-text">Loading project...</p>
+    </main>
+
+    <script>
+      const FALLBACK_PROJECTS = [];
+
+      const params = new URLSearchParams(window.location.search);
+      const projectId = params.get("id");
+
+      let projects = FALLBACK_PROJECTS;
+      try {
+        const stored = localStorage.getItem("portfolio_projects");
+        if (stored) projects = JSON.parse(stored);
+      } catch (_) {}
+
+      projects = projects.filter((p) => p.title && p.title.trim() !== "");
+
+      const project = projects.find((p) => p.id === projectId);
+
+      const container = document.getElementById("project-content");
+
+      if (!project) {
+        container.innerHTML = `
+          <div class="project-not-found">
+            <h1>Project not found</h1>
+            <a class="btn btn-gold" href="index.html#projects">Back to Projects</a>
+          </div>`;
+      } else {
+        document.title = `${project.title} — Portfolio`;
+
+        const hasLive = project.liveLink && project.liveLink.trim() !== "";
+        const hasGithub = project.githubLink && project.githubLink.trim() !== "";
+
+        container.innerHTML = `
+          <div class="project-hero">
+            <p class="section-label">Project</p>
+            <h1 class="project-page-title">${project.title}</h1>
+            <p class="project-page-desc">${project.description}</p>
+            <div class="project-tools">${project.tools.map((t) => `<span class="skill-tag">${t}</span>`).join("")}</div>
+            <ul class="project-bullets">
+              ${project.bullets.map((b) => `<li>${b}</li>`).join("")}
+            </ul>
+            <div class="project-page-actions">
+              ${
+                hasLive
+                  ? `<button class="btn btn-gold" id="btn-run">▶ Run Project</button>
+                     <a class="btn btn-outline" href="${project.liveLink}" target="_blank" rel="noopener">Open in New Tab</a>`
+                  : `<span class="btn btn-outline btn-disabled">▶ Run Project — Link add pannunga</span>`
+              }
+              ${hasGithub ? `<a class="btn btn-outline" href="${project.githubLink}" target="_blank" rel="noopener">View on GitHub</a>` : ""}
+            </div>
+          </div>
+          <div class="project-runner" id="project-runner" ${hasLive ? "" : 'style="display:none"'}>
+            <div class="runner-header">
+              <span>Live Preview</span>
+              <button type="button" class="runner-close" id="runner-close">✕ Close</button>
+            </div>
+            <iframe id="project-frame" title="${project.title}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+          </div>
+          <p class="runner-note" id="runner-note" style="display:none">
+            Preview load aagala? <a href="#" id="open-tab-link" target="_blank" rel="noopener">New tab-la open pannunga</a>
+          </p>`;
+
+        if (hasLive) {
+          const runner = document.getElementById("project-runner");
+          const frame = document.getElementById("project-frame");
+          const note = document.getElementById("runner-note");
+          const openTab = document.getElementById("open-tab-link");
+          openTab.href = project.liveLink;
+
+          document.getElementById("btn-run").addEventListener("click", () => {
+            runner.style.display = "block";
+            frame.src = project.liveLink;
+            runner.scrollIntoView({ behavior: "smooth" });
+          });
+
+          document.getElementById("runner-close").addEventListener("click", () => {
+            runner.style.display = "none";
+            frame.src = "";
+          });
+
+          frame.addEventListener("error", () => {
+            note.style.display = "block";
+          });
+
+          setTimeout(() => {
+            try {
+              if (frame.contentWindow && !frame.contentDocument) note.style.display = "block";
+            } catch (_) {
+              note.style.display = "block";
+            }
+          }, 3000);
+        }
+      }
+    </script>
+  </body>
+</html>
